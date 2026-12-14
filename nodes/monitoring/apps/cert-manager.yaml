@@ -3,6 +3,9 @@ kind: Application
 metadata:
   name: cert-manager
   namespace: argocd
+  annotations:
+    # diff server-side: sem isso CRDs e ExternalSecret ficam OutOfSync por campos com default do cluster
+    argocd.argoproj.io/compare-options: ServerSideDiff=true
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
