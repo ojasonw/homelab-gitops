@@ -20,3 +20,15 @@ service:
 grafana.ini:
   server:
     root_url: http://192.168.1.201:3000
+
+# datasource provisionado: Grafana novo já sobe apontando pro VictoriaMetrics do cluster
+datasources:
+  datasources.yaml:
+    apiVersion: 1
+    datasources:
+      - name: VictoriaMetrics
+        type: prometheus
+        uid: victoriametrics
+        url: http://victoriametrics.monitoring.svc:8428
+        access: proxy
+        isDefault: true
