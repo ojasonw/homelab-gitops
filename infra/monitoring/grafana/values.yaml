@@ -12,14 +12,14 @@ persistence:
 initChownData:
   enabled: false
 
-# só pela LAN: http://192.168.1.201:3000 (LoadBalancer do k3s, sem hostname público no tunnel)
+# só pela LAN: https://grafana.jwltech.vpn (ingress + CA própria) ou http://192.168.1.201:3000 (LoadBalancer do k3s)
 service:
   type: LoadBalancer
   port: 3000
 
 grafana.ini:
   server:
-    root_url: http://192.168.1.201:3000
+    root_url: https://grafana.jwltech.vpn
 
 # datasource provisionado: VictoriaMetrics pelo IP do LB, sem depender do CoreDNS.
 # O nome "prometheus" assume o datasource criado à mão na UI; o uid fica
