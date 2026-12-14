@@ -22,13 +22,14 @@ data:
           matchers:
             - alertname="Validator"
             - topic="test"
-          repeat_interval: 1h
+          repeat_interval: 4h
 
         - receiver: telegram-no-resolved
           matchers:
             - topic="speedtest"
           group_wait: 30s
           group_interval: 2m
+          repeat_interval: 12h # acompanha o scrape de 12h do speedtest (vmagent)
 
         - receiver: telegram-main
           matchers:
