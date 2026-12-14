@@ -10,4 +10,5 @@ spec:
     - name: http
       port: 8429
       targetPort: http
-  type: ClusterIP
+  # LoadBalancer do k3s (ServiceLB): fica em 192.168.1.201:<porta> na LAN
+  type: LoadBalancer

@@ -21,7 +21,7 @@ spec:
           command: ["python", "/app/exporter.py"]
           env:
             - name: PIHOLE_HOSTNAME
-              value: "192.168.15.100"
+              value: "192.168.1.100"
             - name: PIHOLE_PORT
               value: "80"
             - name: PIHOLE_PASSWORD

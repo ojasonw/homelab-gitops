@@ -15,10 +15,22 @@ data:
         params:
           module:
             - default
+        # homelab-a e homelab-b não estão em cluster: cada um tem seu token,
+        # e o pve-exporter escolhe o token pelo módulo (ver pve-exporter-externalsecret.yaml)
         static_configs:
           - targets:
-              - '192.168.15.199'
+              - '192.168.1.199'
+            labels:
+              pve_module: homelab_a
+          - targets:
+              - '192.168.1.198'
+            labels:
+              pve_module: homelab_b
         relabel_configs:
+          - source_labels: [pve_module]
+            target_label: __param_module
+          - action: labeldrop
+            regex: pve_module
           - source_labels: [__address__]
             target_label: __param_target
           - source_labels: [__param_target]
