@@ -21,15 +21,13 @@ spec:
           ports:
             - name: http
               containerPort: 9221
-          env:
-            - name: PVE_USER
-              value: "terraform@pve"
-            - name: PVE_TOKEN_NAME
-              value: "mytoken"
-            - name: PVE_VERIFY_SSL
-              value: "false"
-            - name: PVE_TOKEN_VALUE
-              valueFrom:
-                secretKeyRef:
-                  name: pve-exporter-secret
-                  key: PVE_TOKEN_VALUE
+          args:
+            - --config.file=/etc/prometheus/pve.yml
+          volumeMounts:
+            - name: config
+              mountPath: /etc/prometheus
+              readOnly: true
+      volumes:
+        - name: config
+          secret:
+            secretName: pve-exporter-secret

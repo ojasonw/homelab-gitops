@@ -24,4 +24,4 @@ ports:
     port: 30880
 endpoints:
   - addresses:
-      - "192.168.15.204"
+      - "192.168.1.204"

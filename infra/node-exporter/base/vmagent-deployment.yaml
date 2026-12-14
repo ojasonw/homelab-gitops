@@ -20,7 +20,7 @@ spec:
         - name: vmagent
           image: victoriametrics/vmagent:v1.119.0
           args:
-            - -remoteWrite.url=https://victoriametrics.artjason.com/api/v1/write
+            - -remoteWrite.url=http://192.168.1.201:30428/api/v1/write
             - -remoteWrite.label=instance=%{INSTANCE_NAME}
             - -promscrape.config=/etc/vmagent-config/scrape.yml
             - -httpListenAddr=:8429
