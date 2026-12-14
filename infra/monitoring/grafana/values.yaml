@@ -41,6 +41,8 @@ datasources:
 # dashboards: tudo na pasta "Homelab"
 #  - grafana-com: baixados do grafana.com na subida do pod (funcionam sem ajuste)
 #  - homelab: ConfigMap grafana-dashboards-homelab (infra/monitoring/grafana/dashboards)
+# allowUiUpdates: dá pra salvar pela UI (fica no banco do Grafana, PVC). Se o JSON da
+# origem mudar (git/grafana.com), a versão da origem sobrescreve a editada na UI.
 dashboardProviders:
   dashboardproviders.yaml:
     apiVersion: 1
@@ -51,6 +53,7 @@ dashboardProviders:
         type: file
         disableDeletion: true
         editable: true
+        allowUiUpdates: true
         options:
           path: /var/lib/grafana/dashboards/grafana-com
       - name: homelab
@@ -59,6 +62,7 @@ dashboardProviders:
         type: file
         disableDeletion: true
         editable: true
+        allowUiUpdates: true
         options:
           path: /var/lib/grafana/dashboards/homelab
 
