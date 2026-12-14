@@ -108,7 +108,9 @@ data:
               description: "Jitter mediana = {{ $value | printf \"%.2f\" }} ms"
 
           - alert: Validator
-            expr: vector(1)
+            # dispara a cada 4h (00h, 04h, 08h... UTC) por 10 min e resolve sozinho,
+            # assim o teste cobre o firing e o resolved
+            expr: vector(1) and on() (hour() % 4 == 0) and on() (minute() < 10)
             for: 0s
             labels:
               severity: info
