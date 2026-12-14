@@ -1,0 +1,18 @@
+# Dashboards do Grafana que precisaram de ajuste (ou foram feitos aqui), num ConfigMap
+# que o chart monta em /var/lib/grafana/dashboards/homelab (dashboardsConfigMaps em values.yaml).
+# Os que funcionam sem ajuste vêm direto do grafana.com por gnetId, também no values.yaml.
+# Os JSON são gerados minificados; o ConfigMap inteiro precisa ficar abaixo de ~256 KB
+# (limite da annotation last-applied do kubectl apply que o ArgoCD usa).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: monitoring
+generatorOptions:
+  disableNameSuffixHash: true
+configMapGenerator:
+  - name: grafana-dashboards-homelab
+    files:
+      - proxmox.json
+      - kube-state-metrics.json
+      - speedtest.json
+      - pihole.json
+      - n8n.json

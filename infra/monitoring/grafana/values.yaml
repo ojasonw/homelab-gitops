@@ -32,3 +32,41 @@ datasources:
         url: http://victoriametrics.monitoring.svc:8428
         access: proxy
         isDefault: true
+
+# dashboards: tudo na pasta "Homelab"
+#  - grafana-com: baixados do grafana.com na subida do pod (funcionam sem ajuste)
+#  - homelab: ConfigMap grafana-dashboards-homelab (infra/monitoring/grafana/dashboards)
+dashboardProviders:
+  dashboardproviders.yaml:
+    apiVersion: 1
+    providers:
+      - name: grafana-com
+        orgId: 1
+        folder: Homelab
+        type: file
+        disableDeletion: true
+        editable: true
+        options:
+          path: /var/lib/grafana/dashboards/grafana-com
+      - name: homelab
+        orgId: 1
+        folder: Homelab
+        type: file
+        disableDeletion: true
+        editable: true
+        options:
+          path: /var/lib/grafana/dashboards/homelab
+
+dashboards:
+  grafana-com:
+    node-exporter-full:
+      gnetId: 1860
+      revision: 46
+      datasource: VictoriaMetrics
+    vmagent:
+      gnetId: 12683
+      revision: 45
+      datasource: VictoriaMetrics
+
+dashboardsConfigMaps:
+  homelab: grafana-dashboards-homelab
