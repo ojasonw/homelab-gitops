@@ -8,3 +8,4 @@ resources:
   - alertmanager/base
   - kube-state-metrics/base
   - pihole/base
+  - grafana/dashboards
