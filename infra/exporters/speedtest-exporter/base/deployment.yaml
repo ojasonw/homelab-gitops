@@ -7,6 +7,9 @@ metadata:
     app: speedtest-exporter
 spec:
   replicas: 1
+  # hostNetwork + porta 9798 num node só: rolling update fica preso em Pending
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: speedtest-exporter
