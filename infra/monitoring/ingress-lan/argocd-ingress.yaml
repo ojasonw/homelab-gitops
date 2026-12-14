@@ -1,0 +1,25 @@
+# argocd-server roda com --insecure (HTTP na 80); o TLS termina no ingress.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: argocd-lan
+  namespace: argocd
+  annotations:
+    cert-manager.io/cluster-issuer: jwltech-ca
+spec:
+  ingressClassName: nginx
+  tls:
+    - secretName: argocd-lan-tls
+      hosts:
+        - argocd-monitoring.jwltech.vpn
+  rules:
+    - host: argocd-monitoring.jwltech.vpn
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: argocd-server
+                port:
+                  number: 80

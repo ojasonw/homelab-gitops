@@ -1,0 +1,14 @@
+# cert-manager só com a CA própria da LAN (ClusterIssuer jwltech-ca): nada de ACME/internet.
+crds:
+  enabled: true
+resources:
+  requests: { cpu: 10m, memory: 40Mi }
+  limits: { memory: 128Mi }
+webhook:
+  resources:
+    requests: { cpu: 10m, memory: 20Mi }
+    limits: { memory: 64Mi }
+cainjector:
+  resources:
+    requests: { cpu: 10m, memory: 40Mi }
+    limits: { memory: 128Mi }

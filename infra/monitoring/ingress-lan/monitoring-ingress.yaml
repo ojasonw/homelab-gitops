@@ -1,0 +1,70 @@
+# HTTPS na LAN com cert da CA própria (cert-manager, ClusterIssuer jwltech-ca).
+# O acesso por IP:porta (LoadBalancer de cada serviço) continua em HTTP.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: monitoring-lan
+  namespace: monitoring
+  annotations:
+    cert-manager.io/cluster-issuer: jwltech-ca
+spec:
+  ingressClassName: nginx
+  tls:
+    - secretName: monitoring-lan-tls
+      hosts:
+        - grafana.jwltech.vpn
+        - victoriametrics.jwltech.vpn
+        - alertmanager.jwltech.vpn
+        - vmalert.jwltech.vpn
+        - vmagent.jwltech.vpn
+  rules:
+    - host: grafana.jwltech.vpn
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: grafana
+                port:
+                  number: 3000
+    - host: victoriametrics.jwltech.vpn
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: victoriametrics
+                port:
+                  number: 8428
+    - host: alertmanager.jwltech.vpn
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: alertmanager
+                port:
+                  number: 9093
+    - host: vmalert.jwltech.vpn
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: vmalert
+                port:
+                  number: 8880
+    - host: vmagent.jwltech.vpn
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: vmagent
+                port:
+                  number: 8429

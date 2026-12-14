@@ -1,0 +1,20 @@
+# ingress-nginx vem do setup-k3s (ansible); este Service expõe 80/443 na LAN
+# (ServiceLB do k3s -> 192.168.1.201) pros nomes *.jwltech.vpn do Pi-hole.
+apiVersion: v1
+kind: Service
+metadata:
+  name: ingress-nginx-lan
+  namespace: ingress-nginx
+spec:
+  type: LoadBalancer
+  selector:
+    app.kubernetes.io/component: controller
+    app.kubernetes.io/instance: ingress-nginx
+    app.kubernetes.io/name: ingress-nginx
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+    - name: https
+      port: 443
+      targetPort: https
