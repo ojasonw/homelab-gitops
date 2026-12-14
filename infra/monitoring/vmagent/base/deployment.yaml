@@ -23,6 +23,7 @@ spec:
             - -remoteWrite.url=http://victoriametrics.monitoring.svc:8428/api/v1/write
             - -remoteWrite.label=instance=%{INSTANCE_NAME}
             - -promscrape.config=/etc/vmagent-config/scrape.yml
+            - -promscrape.configCheckInterval=1m # relê o ConfigMap sozinho; sem isso mudança de scrape exige restart
             - -httpListenAddr=:8429
           env:
             - name: INSTANCE_NAME
