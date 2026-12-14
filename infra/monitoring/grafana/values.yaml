@@ -7,6 +7,11 @@ persistence:
   enabled: true
   size: 5Gi
 
+# o init roda chown -R como root sem DAC_OVERRIDE e falha com "Permission denied"
+# nos diretórios que o Grafana cria (csv, pdf, png); o fsGroup 472 do chart já basta
+initChownData:
+  enabled: false
+
 # só pela LAN: http://192.168.1.201:3000 (LoadBalancer do k3s, sem hostname público no tunnel)
 service:
   type: LoadBalancer

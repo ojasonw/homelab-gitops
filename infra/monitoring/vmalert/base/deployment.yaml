@@ -20,6 +20,10 @@ spec:
             - -rule=/etc/vmalert/rules/*.yaml
             - -datasource.url=http://victoriametrics.monitoring.svc:8428
             - -notifier.url=http://alertmanager.monitoring.svc:9093
+          # o Service usa targetPort "http": sem a porta nomeada ele fica sem endpoint
+          ports:
+            - name: http
+              containerPort: 8880
           volumeMounts:
             - name: rules
               mountPath: /etc/vmalert/rules
