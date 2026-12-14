@@ -26,6 +26,13 @@ spec:
           env:
             - name: SPEEDTEST_PORT
               value: "9798"
+            # wrapper primeiro no PATH (ver wrapper-configmap.yaml)
+            - name: PATH
+              value: /opt/speedtest-wrapper:/usr/local/bin:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin
+          volumeMounts:
+            - name: speedtest-wrapper
+              mountPath: /opt/speedtest-wrapper
+              readOnly: true
           resources:
             requests:
               cpu: "50m"
@@ -33,3 +40,8 @@ spec:
             limits:
               cpu: "200m"
               memory: "256Mi"
+      volumes:
+        - name: speedtest-wrapper
+          configMap:
+            name: speedtest-wrapper
+            defaultMode: 0755

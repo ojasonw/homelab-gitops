@@ -1,0 +1,18 @@
+# Dentro deste pod a CLI da Ookla falha quando o stdout é um pipe (exit 2, ou
+# "Cannot write: Resource temporarily unavailable"), e o exporter lê a saída
+# por um pipe (subprocess.check_output). Gravando em arquivo ela funciona.
+# Este wrapper fica antes no PATH: grava em arquivo e depois devolve com cat.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: speedtest-wrapper
+  namespace: monitoring
+data:
+  speedtest: |
+    #!/bin/sh
+    out=$(mktemp)
+    /usr/local/bin/speedtest "$@" > "$out"
+    rc=$?
+    cat "$out"
+    rm -f "$out"
+    exit $rc
