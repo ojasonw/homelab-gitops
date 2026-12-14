@@ -11,6 +11,12 @@ spec:
     repoURL: https://github.com/ojasonw/homelab-gitops.git
     targetRevision: main
     path: infra/web-page/base
+    # monitoring só com o essencial de monitoramento (2026-12-14): réplicas em 0.
+    # Apagar este bloco pra voltar.
+    kustomize:
+      replicas:
+        - name: web-site-app
+          count: 0
   destination:
     server: https://kubernetes.default.svc
     namespace: web-page
