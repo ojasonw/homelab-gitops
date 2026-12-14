@@ -11,5 +11,5 @@ spec:
     - name: http
       port: 8428
       targetPort: 8428
-      nodePort: 30428
-  type: NodePort
+  # LoadBalancer do k3s (ServiceLB): fica em 192.168.1.201:8428 na LAN
+  type: LoadBalancer

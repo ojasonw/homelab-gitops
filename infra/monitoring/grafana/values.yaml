@@ -7,11 +7,11 @@ persistence:
   enabled: true
   size: 5Gi
 
-# só pela LAN: http://192.168.1.201:30300 (sem hostname público no tunnel)
+# só pela LAN: http://192.168.1.201:3000 (LoadBalancer do k3s, sem hostname público no tunnel)
 service:
-  type: NodePort
-  nodePort: 30300
+  type: LoadBalancer
+  port: 3000
 
 grafana.ini:
   server:
-    root_url: http://192.168.1.201:30300
+    root_url: http://192.168.1.201:3000

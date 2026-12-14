@@ -15,7 +15,7 @@ data:
     🏷 Labels:
     {{ range .Labels.SortedPairs }}• <b>{{ .Name | html }}</b>: {{ .Value | html }}
     {{ end }}{{ end }}
-    🛠 <a href="https://grafana.artjason.com/">Grafana</a> · 💊 <a href="https://alertmanager.artjason.com/">Alertmanager</a>
+    🛠 <a href="http://192.168.1.201:3000/">Grafana</a> · 💊 <a href="http://192.168.1.201:9093/">Alertmanager</a>
     {{ end }}
 
     {{ define "telegram.default.message" }}
