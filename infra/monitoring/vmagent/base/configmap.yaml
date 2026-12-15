@@ -56,7 +56,7 @@ data:
               - 'pihole-exporter.monitoring.svc.cluster.local:9617'
 
       - job_name: 'speedtest'
-        scrape_interval: 12h # cada scrape roda um teste completo e gera as notificações de mediana
+        scrape_interval: 4h # cada scrape roda um teste completo (~0.5-1GB); 4h enche o gráfico 24h do painel
         scrape_timeout: 5m
         static_configs:
           - targets:
